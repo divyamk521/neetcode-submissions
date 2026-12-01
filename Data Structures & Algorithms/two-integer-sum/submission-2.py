@@ -1,13 +1,14 @@
 class Solution:
-    #two pointers TC->O(N)  SC->O(1)
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashmap={}
+        indices = {}
 
-        for i ,num in enumerate(nums):
-            needed=target-num
+        for i ,value in enumerate(nums):
+            indices[value]=i
 
-            if needed in hashmap:
-                return[hashmap[needed],i]
+        for i,value in enumerate(nums):
+            diff = target - value
+            if diff in indices and indices[diff]!=i:
+                return [i,indices[diff]]
 
-            hashmap[num]=i
-       
+        return []
+
