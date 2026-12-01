@@ -1,13 +1,10 @@
 class Solution:
-    #hashmap approach TC->O(N) SC->O(N)
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashmap={}
+        indices = {}
 
-        for i ,num in enumerate(nums):
-            needed=target-num
+        for i,value in enumerate(nums):
+            diff = target - value
+            if diff in indices:
+                return [indices[diff],i]
+            indices[value]=i
 
-            if needed in hashmap:
-                return[hashmap[needed],i]
-
-            hashmap[num]=i
-       
