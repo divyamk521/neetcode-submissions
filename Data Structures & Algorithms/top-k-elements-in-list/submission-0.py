@@ -1,12 +1,20 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        freq={}
+        #get frequency
+        freq = {}
 
-        for i in nums:
-            freq[i]=freq.get(i,0)+1
+        for num in nums:
+            freq[num]=freq.get(num,0)+1
 
-        sorted_nums = sorted(freq,key=freq.get,reverse=True)
-        return sorted_nums[:k]
+        arr =[]
+        for i,value in freq.items():
+            arr.append([value,i])
+        arr.sort()
 
-       
+        res=[]
+        while len(res)!=k:
+            res.append(arr.pop()[1])
+        return res
+            
+
         
