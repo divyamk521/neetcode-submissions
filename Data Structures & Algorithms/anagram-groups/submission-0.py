@@ -1,10 +1,13 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        groups=defaultdict(list)
+        res= defaultdict(list)
 
-        for word in strs:
-            key=''.join(sorted(word))
-            groups[key].append(word)
+        for s in strs:
+            sortedS =''.join(sorted(s)) 
+            res[sortedS].append(s)
+        return list(res.values())
 
-        return list(groups.values())
+
+
+
         
