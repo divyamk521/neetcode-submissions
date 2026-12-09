@@ -1,9 +1,8 @@
 class Solution:
     def reverseString(self, s: List[str]) -> None:
-        #Optimal TC->O(N) SC->O(1)
-        l,r=0,len(s)-1
-
-        while l<r:
-            s[l],s[r]=s[r],s[l]
-            l+=1
-            r-=1
+        temp = []
+        for i in range(len(s)-1,-1,-1):
+            temp.append(s[i])
+        for i in range(len(s)):
+            s[i]=temp[i]
+        
