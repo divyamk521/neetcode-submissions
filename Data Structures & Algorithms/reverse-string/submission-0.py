@@ -1,8 +1,10 @@
 class Solution:
     def reverseString(self, s: List[str]) -> None:
-        #Brute force TC->O(N) SC->O(N)
-        tmp=s[::-1]
+        left = 0 
+        right = len(s)-1
 
-        for i in range(len(s)):
-            s[i]=tmp[i]
+        while left < right:
+            s[left],s[right]=s[right],s[left]
+            left+=1
+            right-=1
         
