@@ -1,13 +1,10 @@
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        #Optimal TC->O(N) SC->O(1)
-        if not nums:
-            return 0
-        i=0
-        for j in range(1,len(nums)):
-            if nums[j]!=nums[i]:
-                i+=1
-                nums[i]=nums[j]
-
-        return i+1
-        
+        l=r=0
+        n=len(nums)
+        while r<n:
+            nums[l]=nums[r]
+            while r<n and nums[l]==nums[r]:
+                r+=1
+            l+=1
+        return l
