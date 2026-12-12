@@ -1,11 +1,11 @@
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
-        freq={}
-
-        for i in nums:
-            freq[i]=freq.get(i,0)+1
-
-            if freq[i]>len(nums)//2:
-                return i
-
+        n=len(nums)
+        for num in nums:
+            count=0
+            for x in nums:
+                if x==num:
+                    count+=1
+            if count > n//2:
+                return num
         
